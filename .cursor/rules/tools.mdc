@@ -1,0 +1,62 @@
+---
+description: Agent tools — browser testing, app URL, and database helper scripts
+alwaysApply: true
+---
+
+# **Tools** - When to use which tools
+
+## Browser access
+If you need to test the results of your work, open your browser and test the results of your work.
+Check the local environment url by running this command line tool in terminal:
+`./.cursor/scripts/get_domain.sh`
+If you need to call api directly, add `/api/{handling_endpoint}` to the application url.
+The email and password for this environment are: testagent@test.pl/t3$T4gent127
+
+### Browser automation (IDE Browser)
+
+**Log in before opening protected pages.** Do not open a deep link (e.g. `/dashboard`, `/settings`) as the first navigation when the session is unknown. Without a valid session you may get a **404** with a link to the home page instead of a clear login screen, or a misleading loading state. Always start browser checks like this:
+
+1. Resolve the base URL: `./.cursor/scripts/get_domain.sh`
+2. Open **`{baseUrl}/login`** (or `{baseUrl}/` — it redirects to login when unauthenticated).
+3. Log in with the test credentials above.
+4. Navigate to the page under test.
+
+## Backend logs (troubleshooting)
+When API calls fail or validation errors appear in the UI, read Go API logs from compose service **`webserver`** (not raw `docker compose`; use the control script):
+
+```bash
+./docker/docker-control.sh raw logs --tail=100 webserver
+./docker/docker-control.sh raw logs -f webserver
+```
+
+Recent errors only:
+
+```bash
+./docker/docker-control.sh raw logs --tail=200 webserver 2>&1 | grep ERROR
+```
+
+For background work use the same pattern on **`consumer`** (queues) or **`cron`** (scheduled jobs). Service names and roles: `docker.mdc`.
+
+## Mysql query test
+Use the provided helper script to query the database in your local environment. You will be automatically logged in when using this tool. You can check the database structure or entries when testing local changes.
+
+To execute an SQL query, use the appropriate command line tool:
+
+```bash
+./.cursor/scripts/run_db_query.sh <sql_query>
+```
+
+Parameters:
+- **sql_query**: the SQL query to execute
+
+Examples:
+
+```bash
+./.cursor/scripts/run_db_query.sh "SELECT COUNT(*) FROM users"
+./.cursor/scripts/run_db_query.sh "SELECT * FROM users LIMIT 5"
+```
+
+### Important Notes
+- **NEVER** try to connect to the database directly using `mysql` or `mariadb` from the host terminal.
+- **NEVER** ask the user for database credentials. The script handles them.
+- If you need to verify the result of a previous operation (e.g. "did the user get created?"), use this script to check.

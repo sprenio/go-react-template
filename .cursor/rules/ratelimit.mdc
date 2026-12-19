@@ -1,6 +1,6 @@
 ---
-trigger: model_decision
 description: Use this rule when working with API rate limiting, protecting endpoints from abuse, adding rate limits to routes, or implementing custom business counters in Go backend.
+alwaysApply: false
 ---
 
 # Rate Limiting in Backend API

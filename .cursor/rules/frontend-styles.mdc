@@ -1,6 +1,6 @@
 ---
-trigger: model_decision
 description: This rule must be applied whenever the agent is creating, modifying, or reviewing any UI layout, styling, or visual aspects of the frontend.
+alwaysApply: false
 ---
 
 ### General Principles

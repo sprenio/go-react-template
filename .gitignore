@@ -1,2 +1,8 @@
 .env
 .idea
+
+# Local AI agent configs generated for other tools (not Cursor)
+.agent/
+.claude/
+AGENTS.md
+CLAUDE.md

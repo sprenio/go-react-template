@@ -32,6 +32,17 @@ Go + React + TypeScript + Tailwind CSS full‑stack boilerplate, ready for local
 - **docker**: Docker Compose, development Nginx config, helper CLI script (`docker-control.sh`), release script (`release.sh`).
 - **db_migrations**: SQL migrations for MariaDB schema.
 - **storage**: Docker volumes for database, RabbitMQ, Redis, and Nginx logs.
+- **.cursor**: Cursor AI agent rules (`.cursor/rules`), skills (`.cursor/skills`), and helper scripts (`.cursor/scripts`).
+
+### AI agent configuration (Cursor)
+
+This repository ships Cursor-native agent guidance in version control:
+
+- **Rules** — `.cursor/rules/*.mdc` (project standards, stack-specific conventions).
+- **Skills** — `.cursor/skills/` (e.g. `translation` for `sync translations` workflows).
+- **Helper scripts** — `.cursor/scripts/` (local dev URL, database queries via Docker).
+
+If you use a different AI IDE or agent, read the files above and ask your agent to convert them to that tool’s format locally. Do **not** commit generated copies; paths such as `.agent/`, `.claude/`, `AGENTS.md`, and `CLAUDE.md` are listed in `.gitignore` for that purpose.
 
 ### Prerequisites
 

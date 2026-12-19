@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+"$REPO_ROOT/.cursor/scripts/git_pre_push_checks.sh"

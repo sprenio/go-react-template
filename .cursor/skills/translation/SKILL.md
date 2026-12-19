@@ -1,5 +1,6 @@
 ---
-description: Translation Synchronization Workflow (Frontend + Backend)
+name: translation
+description: Synchronize frontend and backend translations from Polish (pl) as source of truth. Use for phrases "sync translations", "sync translations frontend {module}", and "sync translations backend".
 ---
 
 # Translation Synchronization Workflow (Frontend + Backend)
@@ -11,6 +12,39 @@ Using `pl` (Polish) as the source of truth:
 * Synchronize missing / outdated translations in all other languages (`en`, `de`, `uk`, etc.)
 * Ensure identical file structure and translation keys
 * Generate translations in proper product context (not literal word‑by‑word)
+
+---
+
+## Audit script (run first — always)
+
+Do **not** manually diff locale files. Start every sync by running the checker from the **repository root**:
+
+```bash
+./.cursor/scripts/check_translations.py
+```
+
+The script reports only real drift vs `pl`:
+
+* **frontend:** missing/extra module files, missing/extra keys, key order (nested keys as `filters.lbl_name`)
+* **backend:** missing/extra `id`, order vs `pl.json`
+* For `MISSING_KEY` / `MISSING_ID`, output includes the Polish `pl_value` as translation reference
+
+**Options:**
+
+```bash
+./.cursor/scripts/check_translations.py --frontend
+./.cursor/scripts/check_translations.py --frontend --module login
+./.cursor/scripts/check_translations.py --backend
+./.cursor/scripts/check_translations.py --json
+```
+
+**Agent workflow:**
+
+1. Run the script (scope matching the user request: full / frontend / backend / `--module`).
+2. Fix **only** what the script lists (add translations, remove obsolete keys/ids, fix order if reported).
+3. Re-run the script until exit code `0` and message `OK: translations match pl`.
+
+Exit code `1` means issues remain; `0` means in sync.
 
 ---
 
@@ -52,16 +86,15 @@ Using `pl` (Polish) as the source of truth:
 
 ## Frontend Algorithm
 
-For each language ≠ `pl`:
+1. Run `./.cursor/scripts/check_translations.py --frontend` (add `--module NAME` when scoped).
+2. For each reported issue, update target locale files.
+3. For each language ≠ `pl`:
 
-1. Iterate over all `{module}.json` files in `pl`
-2. If module file does not exist → create and translate all keys
-3. If module file exists:
-
-   * Compare keys with `pl`
-   * Add missing keys
-   * Remove extra keys
-4. Keep structure identical to `pl`
+   * `MISSING_FILE` → create `{module}.json` and translate all keys from `pl`
+   * `MISSING_KEY` → add key (use `pl_value` from script output)
+   * `EXTRA_KEY` → remove key from target language
+   * `KEY_ORDER` → reorder keys to match `pl` file structure
+4. Re-run the script until clean.
 
 Translations must reflect:
 
@@ -116,15 +149,13 @@ Each entry structure:
 
 ## Backend Algorithm
 
-For each language ≠ `pl`:
+1. Run `./.cursor/scripts/check_translations.py --backend`.
+2. For each reported issue:
 
-1. Load `pl.json`
-2. Load `{lang}.json`
-3. For each `id` in `pl.json`:
-
-   * If missing → add translated entry
-4. Remove entries not present in `pl.json`
-5. Ensure identical ordering
+   * `MISSING_ID` → add entry (use `pl_value` from script output)
+   * `EXTRA_ID` → remove entry from target language
+   * `ID_ORDER` → reorder entries to match `pl.json`
+3. Re-run the script until clean.
 
 ---
 
@@ -183,7 +214,8 @@ Trigger phrase:
 
 Process is complete when:
 
+* `./.cursor/scripts/check_translations.py` exits with code `0` (for the requested scope)
 * Every language mirrors `pl` structure exactly
-* No missing keys
-* No extra keys
+* No missing keys / ids
+* No extra keys / ids
 * Valid JSON syntax in all files

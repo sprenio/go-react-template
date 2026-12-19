@@ -1,7 +1,7 @@
 ---
-trigger: glob
 description: General information about backend. Read it ALWAYS AND ONLY if the question or task is related to the backend
 globs: backend/**
+alwaysApply: false
 ---
 
 # Backend Development Standards (Go)

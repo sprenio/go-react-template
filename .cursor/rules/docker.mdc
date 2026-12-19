@@ -1,6 +1,6 @@
 ---
-trigger: model_decision
 description: This rule should be activated ONLY when the user asks to perform Docker operations (start, stop, etc), manage containers, or requires specific architectural information from the docker-compose.yml file (service names, ports, etc)
+alwaysApply: false
 ---
 
 # Docker Infrastructure & Management Rules
@@ -36,7 +36,7 @@ description: This rule should be activated ONLY when the user asks to perform Do
       restart      Hard restart (down then up). Passes args to commands.
       softrestart  Soft restart 'docker compose restart'. Passes args.
       status       Show status 'docker compose ps'. Passes args.
-      raw          Run arbitrary docker compose command. Example: './docker/docker-control.sh raw logs -f'
+      raw          Run arbitrary docker compose command. Example: './docker/docker-control.sh raw logs -f webserver'
 
 
 ## 4. Operational Guardrails

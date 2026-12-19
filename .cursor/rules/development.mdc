@@ -1,5 +1,6 @@
 ---
-trigger: always_on
+description: Development standards and code review best practices
+alwaysApply: true
 ---
 
 # **Important!** Rules of Development (Code book)

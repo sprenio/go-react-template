@@ -1,6 +1,6 @@
 ---
-trigger: model_decision
 description: Use this rule when you need to verify sent emails, retrieve confirmation links, check password reset tokens etc. Activate this whenever a task involves reading an email sent by application.
+alwaysApply: false
 ---
 
 # MailHog Email Access Protocol

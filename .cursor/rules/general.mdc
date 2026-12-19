@@ -1,0 +1,79 @@
+---
+description: Project overview, architecture, chat language, and rule inconsistency policy
+alwaysApply: true
+---
+
+# Overview: Application Template (go-react-template)
+Core Concept: Full-stack Go + React + TypeScript boilerplate for web applications with authentication, user management, asynchronous processing, and dockerized local development.
+
+# System Architecture
+
+## Tech Stack
+
+### Backend
+* **golang 1.26** - REST API with JWT-based authentication, queue consumers, cron worker
+
+### Frontend
+* **react 19.2**
+* **typescript 5.9.3**
+* **tailwindcss 4.1**
+* **vite 7.2.4**
+* **vitest 4.0.16**
+
+### Datastore & Caching
+* **MariaDB 13.0** - primary transactional DB.
+* **Redis 8.8** - caching, distributed locks, rate limiting.
+* **PHP 8.3** - script for data migration.
+
+### Messaging, Async
+* **RabbitMQ 4.1** - job for consumers.
+
+### Hosting and Network
+* **Nginx 1.29** - web server.
+
+## Project repository
+Key repository directories and their roles:
+* **.cursor**: Cursor agent configuration — rules (`.cursor/rules`), skills (`.cursor/skills`), and helper scripts (`.cursor/scripts`).
+* **backend**: Go REST API, config, services, middleware, queue consumers, cron worker.
+* **db_migrations**: SQL migrations for MariaDB schema.
+* **docker**: Dockerfiles, compose files, Nginx config, helper script (`docker-control.sh`).
+* **frontend**: React + TS SPA with routes, hooks, providers, and Tailwind styling.
+* **storage**: Docker volumes for database, RabbitMQ, Redis, and Nginx logs.
+
+Note on helper scripts:
+Agent and developer helper scripts are located in `.cursor/scripts`. If you create a new helper script, place it in `.cursor/scripts`.
+
+
+------------------
+
+# Chat rules.
+* **ALWAYS** reply in Polish in chat, unless the direct instructions state otherwise.
+* If you create a plan or task, **ALWAYS** use Polish there.
+
+
+------------------
+
+# Project rules and inconsistencies
+
+* The project is under active development; concepts can change quickly without an immediate rules update. Some guidelines may be outdated, misleading, or inconsistent with the codebase.
+* **Do not guess or resolve ambiguities on your own:** If anything in the rules seems outdated, problematic, contradictory to the code, or internally inconsistent, do not infer intent or pick a solution without asking.
+* **Report immediately:** Tell the user about the inconsistency, doubt, or stale rule and ask for clarification before taking action.
+
+
+------------------
+
+# Key documentation — Cursor rules index
+
+Cursor loads rules by scope automatically. Use the matching rule when your task touches that area:
+
+* `development` — development standards and code review practices (always applied).
+* `tools` — browser testing, app URL, and database helper scripts (always applied).
+* `docker` — Docker Compose services and `docker-control.sh` usage.
+* `frontend` — React/TypeScript standards (when working under `frontend/`).
+* `backend` — Go API standards (when working under `backend/`).
+* `frontend-internationalization` — frontend locale files and `t()` usage.
+* `frontend-styles` — Tailwind, themes, and UI consistency.
+* `ratelimit` — backend rate limiting configuration and middleware.
+* `email-testing` — MailHog URL derivation and email verification flow.
+
+For full translation sync across frontend and backend, use the `translation` skill (phrases: `sync translations`, `sync translations frontend {module}`, `sync translations backend`).
